@@ -1,7 +1,7 @@
 ---
 name: skill-to-dsh-plugin
 description: "Convert an Agent Skill from any source into a DeepSeek Harness plugin, with a feature-parity report and a real mount test."
-version: 0.2.0
+version: 0.3.0
 ---
 
 # Skill to DSH plugin
@@ -20,7 +20,17 @@ SKILL_DIR="/path/to/skill-to-dsh-plugin"
 
 Work in a directory outside the skill, for example `~/dsh-conversions/pdf-audit`.
 
-The helpers find DSH in this order: `dsh` on `PATH`, then `$DSH_SOURCE`, then a search upward from the working directory, then `npx`. Pass `--checkout <path>` to name a source checkout.
+The helpers find DSH in this order: `dsh` on `PATH`, `--checkout <path>`, `$DSH_SOURCE`, a search upward from the working directory, then `npx`.
+
+## Portability
+
+The toolkit carries no machine path. A fresh clone must run on another host with no edit. This is a standing rule for every published version of the toolkit.
+
+- Resolve DSH at run time. `scripts/dsh_paths.py` holds the search order, so pass `--checkout` instead of editing a constant.
+- Resolve the runtime version at run time: `dsh --version`, a checkout manifest, or the installed profile package. Stop with an error when all three miss. A hardcoded fallback version writes a wrong `engines.dsh` into every package and blocks the next install.
+- Build `typeRoots` from directories that exist on the host, and write `types: ["node"]` only when node types resolve.
+- Keep placeholders in docs: `$SKILL_DIR`, `~/dsh-conversions/<name>`.
+- Before a public push, grep the tree for the account name, the home directory, and absolute drive paths. Fix every match, then clone into a new directory and run the suite from the clone. A tree that passes in place can still fail in a clone.
 
 ## Procedure
 
@@ -90,6 +100,7 @@ Default set is `ABCDF`. Run gate E with `--gates E --wait 40`. No local DSH mean
 - **A git source with no commit SHA is not reproducible.** Pin the SHA in `provenance.json`, and refuse a floating ref.
 - **A copied skill keeps its own license.** Keep `LICENSE` and `ATTRIBUTION.md` in the package. Never relicense third-party text.
 - **An untrusted script stays untrusted after the scan.** The safety pass reports patterns. It does not prove the script is safe. Ask the user before you copy a flagged script.
+- **Two copies of one template file ship a stale twin.** Keep `tsconfig.json.tmpl` and no plain `tsconfig.json` in `_shared/`. The scaffolder copies every file, substitutes the known tokens, then renames the `.tmpl`. A plain twin keeps unresolved `{{...}}` and can win the copy order.
 
 ## Layout
 
@@ -99,7 +110,8 @@ scripts/inventory_skill.py  SKILL.md -> IR JSON with features and steps
 scripts/parity_report.py    IR -> verdict rows, form choice
 scripts/scaffold_plugin.py  IR + form -> plugin package
 scripts/validate_plugin.py  gates A to F against a local DSH
-templates/_shared/          manifest, patch, tsconfig
+scripts/dsh_paths.py        DSH home, checkout, version, tsc lookup
+templates/_shared/          manifest, patch, tsconfig template
 templates/<form>/src/       the plugin body per form
 tests/                      unittest suite for the helpers
 ```

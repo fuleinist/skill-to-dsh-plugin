@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Whale-girl mascot">
+  <!-- Original artwork for skill-to-dsh-plugin. Dedicated to the public domain under CC0 1.0. -->
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5B8DEF"/>
+      <stop offset="1" stop-color="#2F5BD0"/>
+    </linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6E9BF5"/>
+      <stop offset="1" stop-color="#3B67D8"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE9DC"/>
+      <stop offset="1" stop-color="#FFD8C4"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="256" cy="256" r="236" fill="#EEF4FF"/>
+  <circle cx="256" cy="256" r="236" fill="none" stroke="#DCE7FB" stroke-width="4"/>
+
+  <!-- tail fluke, kept clear of the torso silhouette -->
+  <g fill="url(#body)">
+    <ellipse cx="350" cy="414" rx="44" ry="17" transform="rotate(-18 350 414)"/>
+    <ellipse cx="404" cy="370" rx="29" ry="17" transform="rotate(-38 404 370)"/>
+    <ellipse cx="422" cy="402" rx="29" ry="17" transform="rotate(32 422 402)"/>
+  </g>
+  <ellipse cx="400" cy="384" rx="22" ry="11" transform="rotate(-4 400 384)" fill="#20429E" opacity="0.25"/>
+
+  <!-- spout -->
+  <g fill="#8FB6FF">
+    <circle cx="252" cy="60" r="10"/>
+    <circle cx="224" cy="78" r="7"/>
+    <circle cx="280" cy="78" r="7"/>
+    <circle cx="204" cy="104" r="5"/>
+    <circle cx="300" cy="104" r="5"/>
+  </g>
+
+  <!-- hood top fin -->
+  <path d="M252 56c28 24 36 54 32 80-28-16-48-16-76 0-4-26 14-56 44-80z" fill="url(#hood)"/>
+
+  <!-- torso -->
+  <path d="M146 436c0-58 48-100 106-100s106 42 106 100-48 58-106 58-106 0-106-58z" fill="url(#body)"/>
+  <path d="M194 442c0-38 26-62 58-62s58 24 58 62-26 38-58 38-58 0-58-38z" fill="#FFFFFF" opacity="0.92"/>
+
+  <!-- flippers -->
+  <ellipse cx="148" cy="392" rx="30" ry="17" transform="rotate(28 148 392)" fill="url(#body)"/>
+  <ellipse cx="358" cy="392" rx="30" ry="17" transform="rotate(-28 358 392)" fill="url(#body)"/>
+
+  <!-- hood -->
+  <circle cx="252" cy="222" r="122" fill="url(#hood)"/>
+  <path d="M130 210c14-74 64-118 122-118s108 44 122 118c-34-30-74-44-122-44s-88 14-122 44z" fill="#7FA8FA" opacity="0.5"/>
+
+  <!-- face -->
+  <circle cx="252" cy="234" r="84" fill="url(#skin)"/>
+
+  <!-- hair -->
+  <path d="M168 216c8-50 40-80 84-80s76 30 84 80c-24-24-52-34-84-34s-60 10-84 34z" fill="#2B3A6B"/>
+  <path d="M178 232c-8 20-10 42-4 64-14-24-16-52-8-76z" fill="#2B3A6B" opacity="0.85"/>
+  <path d="M326 232c8 20 10 42 4 64 14-24 16-52 8-76z" fill="#2B3A6B" opacity="0.85"/>
+
+  <!-- eyes -->
+  <ellipse cx="222" cy="242" rx="13" ry="18" fill="#1B2540"/>
+  <ellipse cx="282" cy="242" rx="13" ry="18" fill="#1B2540"/>
+  <circle cx="226" cy="235" r="5" fill="#FFFFFF"/>
+  <circle cx="286" cy="235" r="5" fill="#FFFFFF"/>
+  <circle cx="218" cy="250" r="2.5" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="278" cy="250" r="2.5" fill="#FFFFFF" opacity="0.65"/>
+
+  <!-- blush -->
+  <ellipse cx="192" cy="272" rx="16" ry="9" fill="#FF8FA3" opacity="0.45"/>
+  <ellipse cx="312" cy="272" rx="16" ry="9" fill="#FF8FA3" opacity="0.45"/>
+
+  <!-- mouth -->
+  <path d="M238 280q14 14 28 0" stroke="#B4485C" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg>

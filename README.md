@@ -1,8 +1,14 @@
 # skill-to-dsh-plugin
 
+<p align="center">
+  <img src="assets/whale-girl.svg" alt="Whale-girl mascot" width="180">
+</p>
+
 Convert an Agent Skill into a DeepSeek Harness (DSH) plugin. The source can be a local directory, a git repository, a raw URL, an archive, an npm package, a skill pack, or pasted text.
 
 The toolkit reads the skill, maps each feature onto a DSH seam, writes a plugin package, and proves that DSH loads it.
+
+Not affiliated with DeepSeek. The mascot is original art, not the DeepSeek logo.
 
 ## What it does
 
@@ -121,6 +127,7 @@ scripts/validate_plugin.py  gates A to F
 scripts/dsh_paths.py        DSH home, checkout, version, tsc lookup
 templates/_shared/          manifest, patch, tsconfig template
 templates/<form>/src/       the plugin body per form
+assets/whale-girl.svg       the mascot
 tests/                      unittest suite
 ```
 
@@ -130,6 +137,14 @@ tests/                      unittest suite
 python -m unittest discover -s tests
 ```
 
+## Mascot
+
+`assets/whale-girl.svg` is original vector art for this repository. The author dedicates it to the public domain under CC0 1.0. Use it, change it, or ship it with no attribution.
+
+The mascot is not the DeepSeek logo, and it is not a copy of any community character. Community renditions of the DeepSeek whale carry the CC BY-NC-SA 4.0 license, which forbids commercial use and forces share-alike. This repository uses none of them.
+
+A raster copy sits beside it at `assets/whale-girl.png`.
+
 ## License
 
-MIT. See `LICENSE`.
+MIT. The mascot is CC0 1.0.
