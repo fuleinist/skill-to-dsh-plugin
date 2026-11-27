@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "outDir": "lib",
+    "rootDir": "src",
+{{types_entry}}    "paths": {
+      "@deepseek-ai/*": ["{{profile_node_modules}}/@deepseek-ai/*"]
+    },
+    "typeRoots": {{type_roots}}
+  },
+  "include": ["src"]
+}

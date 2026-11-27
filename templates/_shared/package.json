@@ -1,0 +1,13 @@
+{
+  "name": "{{package}}",
+  "version": "0.1.0",
+  "description": "{{tool_description}}",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": ["lib", "assets", "cordis.patch.yml", "README.md", "ATTRIBUTION.md"],
+  "license": "MIT",
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "engines": { "dsh": "^{{dsh_version}}" },
+  "peerDependencies": { "@deepseek-ai/cordis": "~{{dsh_version}}" }
+}
