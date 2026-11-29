@@ -1,7 +1,13 @@
 ---
 name: skill-to-dsh-plugin
-description: "Convert an Agent Skill from any source into a DeepSeek Harness plugin, with a feature-parity report and a real mount test."
-version: 0.3.0
+description: "Convert Agent Skills into DSH plugins with a parity report."
+version: 0.3.1
+author: fuleinist
+license: MIT
+metadata:
+  hermes:
+    tags: [dsh, skills, plugins, conversion, parity]
+    related_skills: [thread-to-skill, hermes-agent]
 ---
 
 # Skill to DSH plugin
@@ -9,6 +15,16 @@ version: 0.3.0
 Use this skill when a skill must reach a DeepSeek Harness (DSH) user. The source can be a local directory, a git repository, a raw URL, an archive, an npm package, a skill pack, or pasted text. The output is a DSH plugin package, a parity report, and a set of gate results.
 
 DSH already loads a `SKILL.md` from three roots: `.dsh/skills`, `$DSH_HOME/skills`, and `~/.agents/skills`. A plugin is not the default target. Run the decision gate before you write code.
+
+## When to Use
+
+- A skill written for another harness must run inside DSH.
+- A skill needs a typed tool, a slash command, or an event hook, not just text.
+- A skill set must ship as one installable unit.
+- Someone asks what a skill can do on DSH, and which features survive the move.
+
+Do not use it to install a plain instruction skill. DSH reads those already; copy the
+directory into `$DSH_HOME/skills` and stop.
 
 ## Setup
 
@@ -31,6 +47,8 @@ The toolkit carries no machine path. A fresh clone must run on another host with
 - Build `typeRoots` from directories that exist on the host, and write `types: ["node"]` only when node types resolve.
 - Keep placeholders in docs: `$SKILL_DIR`, `~/dsh-conversions/<name>`.
 - Before a public push, grep the tree for the account name, the home directory, and absolute drive paths. Fix every match, then clone into a new directory and run the suite from the clone. A tree that passes in place can still fail in a clone.
+
+This skill ships as a public repository at `github.com/fuleinist/skill-to-dsh-plugin`. Patch the local copy first, run the suite, then commit and push. An edit that stays local leaves the published clone stale, and the next session may load either one. The publish checklist — scrub, line endings, repo creation, outside-in verification, art licensing — is in `references/publishing.md`.
 
 ## Procedure
 
@@ -101,6 +119,7 @@ Default set is `ABCDF`. Run gate E with `--gates E --wait 40`. No local DSH mean
 - **A copied skill keeps its own license.** Keep `LICENSE` and `ATTRIBUTION.md` in the package. Never relicense third-party text.
 - **An untrusted script stays untrusted after the scan.** The safety pass reports patterns. It does not prove the script is safe. Ask the user before you copy a flagged script.
 - **Two copies of one template file ship a stale twin.** Keep `tsconfig.json.tmpl` and no plain `tsconfig.json` in `_shared/`. The scaffolder copies every file, substitutes the known tokens, then renames the `.tmpl`. A plain twin keeps unresolved `{{...}}` and can win the copy order.
+- **The `patch` tool writes CRLF into an LF repo.** One patched file then shows every line as changed and hides the real edit. Normalise to LF with a byte replace before the commit, and amend rather than add a second commit. Skip binary files: a global replace over `__pycache__/*.pyc` corrupts the bytecode.
 
 ## Layout
 

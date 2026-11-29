@@ -1,7 +1,7 @@
 # skill-to-dsh-plugin
 
 <p align="center">
-  <img src="assets/whale-girl.svg" alt="Whale-girl mascot" width="180">
+  <img src="assets/whale-girl-16bit.png" alt="16-bit whale-girl mascot" width="180">
 </p>
 
 Convert an Agent Skill into a DeepSeek Harness (DSH) plugin. The source can be a local directory, a git repository, a raw URL, an archive, an npm package, a skill pack, or pasted text.
@@ -127,7 +127,8 @@ scripts/validate_plugin.py  gates A to F
 scripts/dsh_paths.py        DSH home, checkout, version, tsc lookup
 templates/_shared/          manifest, patch, tsconfig template
 templates/<form>/src/       the plugin body per form
-assets/whale-girl.svg       the mascot
+assets/whale-girl-16bit.png the logo used at the top
+assets/whale-girl.svg       an earlier hand-drawn variant
 tests/                      unittest suite
 ```
 
@@ -139,12 +140,14 @@ python -m unittest discover -s tests
 
 ## Mascot
 
-`assets/whale-girl.svg` is original vector art for this repository. The author dedicates it to the public domain under CC0 1.0. Use it, change it, or ship it with no attribution.
+The logo at the top is `assets/whale-girl-16bit.png`. It starts as a local Krea2 render, then a 128 px palette pass with 24 colours. `assets/whale-girl-16bit-128.png` holds the raw sprite.
 
-The mascot is not the DeepSeek logo, and it is not a copy of any community character. Community renditions of the DeepSeek whale carry the CC BY-NC-SA 4.0 license, which forbids commercial use and forces share-alike. This repository uses none of them.
+The design follows the community 大肥鱼 whale-girl motif. The original character belongs to 上善无形 and carries the CC BY-NC-SA 4.0 license. Treat this file as non-commercial and keep the attribution.
 
-A raster copy sits beside it at `assets/whale-girl.png`.
+`assets/whale-girl.svg` is an earlier hand-drawn variant. The author dedicates that file to the public domain under CC0 1.0.
+
+Neither file is the DeepSeek logo. The repository is not affiliated with DeepSeek.
 
 ## License
 
-MIT. The mascot is CC0 1.0.
+MIT covers the code. The mascot files carry the terms in `assets/LICENSE`.
