@@ -1,5 +1,7 @@
 # skill-to-dsh-plugin
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 <p align="center">
   <img src="assets/whale-girl-16bit.png" alt="16-bit whale-girl mascot" width="180">
 </p>
